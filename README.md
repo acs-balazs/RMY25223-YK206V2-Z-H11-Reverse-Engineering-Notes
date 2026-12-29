@@ -9,17 +9,17 @@ Hardware reverse-engineering documentation for the **`RMY25223-YK206V2-Z-H11`** 
 
 ## Table of Contents
 
-1. [Hardware Overview](https://www.google.com/search?q=%231-hardware-overview)
-2. [Documentation Discrepancies](https://www.google.com/search?q=%232-documentation-discrepancies)
-3. [MCU Pinout (`QFN16 W1`)](https://www.google.com/search?q=%233-mcu-pinout-qfn16-w1)
-4. [PCB-to-MCU Mapping](https://www.google.com/search?q=%234-pcb-to-mcu-mapping)
-5. [Display Interface](https://www.google.com/search?q=%235-display-interface)
-6. [Memory Map](https://www.google.com/search?q=%236-memory-map)
-7. [Peripheral Base Addresses](https://www.google.com/search?q=%237-peripheral-base-addresses)
-8. [Clock, Reset, SWD & Option Bytes](https://www.google.com/search?q=%238-clock-reset-swd--option-bytes)
-9. [Electrical & Power Characteristics](https://www.google.com/search?q=%239-electrical--power-characteristics)
-10. [Open Items & Next Steps](https://www.google.com/search?q=%2310-open-items--next-steps)
-11. [References](https://www.google.com/search?q=%2311-references)
+1. [Hardware Overview](#1-hardware-overview)
+2. [Documentation Discrepancies](#2-documentation-discrepancies)
+3. [MCU Pinout (`QFN16 W1`)](#3-mcu-pinout-qfn16-w1)
+4. [PCB-to-MCU Mapping](#4-pcb-to-mcu-mapping)
+5. [Display Interface](#5-display-interface)
+6. [Memory Map](#6-memory-map)
+7. [Peripheral Base Addresses](#7-peripheral-base-addresses)
+8. [Clock, Reset, SWD & Option Bytes](#8-clock-reset-swd--option-bytes)
+9. [Electrical & Power Characteristics](#9-electrical--power-characteristics)
+10. [Open Items & Next Steps](#10-open-items--next-steps)
+11. [References](#11-references)
 
 ---
 
@@ -27,34 +27,16 @@ Hardware reverse-engineering documentation for the **`RMY25223-YK206V2-Z-H11`** 
 
 | Item | Details |
 | --- | --- |
-| **PCB Marking** | `RMY25223-YK206V2-Z-H11`
-
- |
+| **PCB Marking** | `RMY25223-YK206V2-Z-H11`|
 | **MCU Marking (PCB)** | `MS32C001CW145J6PS1C` (QFN16, 4×4 pins) |
-| **MCU Reference Package** | `MS32C001W14U6-C` (`QFN16 W1` pinout in datasheet)
-
- |
-| **Core** | 32-bit ARM® Cortex®-M0+, up to 24 MHz
-
- |
-| **Main Flash** | 18 KB (`0x0800 0000` – `0x0800 47FF`), 128 B page, 4 KB sector
-
- |
-| **SRAM** | 1.5 KB (`0x2000 0000` – `0x2000 05FF`)
-
- |
-| **Supply Voltage (`VCC`)** | 1.7 V – 5.5 V (Absolute max: 6.25 V)
-
- |
-| **Programming Pads** | 4 exposed pads labeled `G`, `V`, `D`, `C` (`GND`, `VCC`, `SWDIO`, `SWCLK`)
-
- |
-| **Display** | 8 through-hole solder pads driving a custom multi-segment LED display
-
- |
-| **Additional Pads** | `TTX`, `TX`, `B1-`, `B1+`, `B-`, `B+`, `TB+`, `TB-`, `5V`
-
- |
+| **MCU Reference Package** | `MS32C001W14U6-C` (`QFN16 W1` pinout in datasheet)|
+| **Core** | 32-bit ARM® Cortex®-M0+, up to 24 MHz|
+| **Main Flash** | 18 KB (`0x0800 0000` – `0x0800 47FF`), 128 B page, 4 KB sector|
+| **SRAM** | 1.5 KB (`0x2000 0000` – `0x2000 05FF`)|
+| **Supply Voltage (`VCC`)** | 1.7 V – 5.5 V (Absolute max: 6.25 V)|
+| **Programming Pads** | 4 exposed pads labeled `G`, `V`, `D`, `C` (`GND`, `VCC`, `SWDIO`, `SWCLK`)|
+| **Display** | 8 through-hole solder pads driving a custom multi-segment LED display|
+| **Additional Pads** | `TTX`, `TX`, `B1-`, `B1+`, `B-`, `B+`, `TB+`, `TB-`, `5V`|
 
 ---
 
@@ -116,9 +98,7 @@ Top-view orientation per *MS32C001-C Datasheet* Figure 3-2 (`MS32C001W14U6-C`):
 | **14** | `PB0` | I/O | `TIM1_CH2` (AF2), `TIM1_CH3N` (AF3) | `ADC_IN7` |
 | **15** | `VCC` | S | — | Digital power supply |
 | **16** | `PA1` | I/O | `TIM1_CH2` (AF2) | — |
-| **EP** | `VSS` | S | — | Ground (exposed center pad underneath package)
-
- |
+| **EP** | `VSS` | S | — | Ground (exposed center pad underneath package)|
 
 *Reset state:* Unless otherwise specified (such as active SWD/NRST pins), all I/O ports are configured as **analog inputs** before and after reset.
 
@@ -142,9 +122,7 @@ Results from visual trace inspection and multimeter continuity testing on the `R
 | **Display Pad 5** | **9** | `PC1` | Visual trace inspection | Mapped (skips pin 8 / `NRST`) |
 | **Display Pad 6** | **10** | `PB5` | Visual trace inspection | Mapped |
 | **Display Pad 7** | **11** | `PB3` | Visual trace inspection | Mapped |
-| **Display Pad 8** *(rightmost)* | **12** | `PB2` | Visual trace inspection | Mapped
-
- |
+| **Display Pad 8** *(rightmost)* | **12** | `PB2` | Visual trace inspection | Mapped|
 
 *Note on coated region:* Pins **13, 14, 15, and 16** on the inspected PCB are covered by protective resin/coating, with an `1R0` (1 Ω) resistor and capacitor positioned directly above them. Continuity between pad `V` and the `1R0` resistor was verified.
 
@@ -243,9 +221,7 @@ Per *MS32C001-C Datasheet* Table 4-2:
 | **Sleep** | LSI 32.768 kHz | Flash sleep ENABLE, peripheral clocks ON / OFF | 85.3 µA / 84.8 µA |
 | **Stop (MR)** | — | `VCC` = 1.7–5.5 V | 75.3 µA |
 | **Stop (LPR)** | LSI ON | `VCC` = 1.7–5.5 V, `IWDG` / `LPTIM` active | 1.70 µA |
-| **Stop (LPR)** | LSI OFF | `VCC` = 1.7–5.5 V, no peripheral clocks | 1.50 µA
-
- |
+| **Stop (LPR)** | LSI OFF | `VCC` = 1.7–5.5 V, no peripheral clocks | 1.50 µA|
 
 ### Low-Power Wakeup Time (Typical)
 
@@ -265,9 +241,7 @@ Per *MS32C001-C Datasheet* Table 4-2:
 | `/32` | `3` | 0.976 | 3997.696 |
 | `/64` | `4` | 1.952 | 7995.392 |
 | `/128` | `5` | 3.904 | 15990.784 |
-| `/256` | `6` or `7` | 7.808 | 31981.568
-
- |
+| `/256` | `6` or `7` | 7.808 | 31981.568|
 
 ---
 
@@ -287,3 +261,5 @@ Per *MS32C001-C Datasheet* Table 4-2:
 1. Puya Semiconductor, *MS32C001-C Datasheet v0.8* (2025) — Pin definitions (`QFN16 W1`), memory map, peripheral base addresses, electrical & low-power characteristics.
 2. Puya Semiconductor, *MS32C001 Reference Manual v0.2* — Clock tree, reset/BOR, Flash/Option byte unlock sequences, initial architecture overview.
 3. Physical inspection, high-resolution photography, and continuity measurements of PCB `RMY25223-YK206V2-Z-H11`.
+4. [Xinlinggo — MS32C001 Product Page / Documentation](https://www.xinlinggo.com/pd.jsp?fromColId=111&id=53)
+5. [EEWorld Forum — MS32C001 Discussion Thread](https://en.eeworld.com.cn/bbs/thread-1314416-1-1.html)
